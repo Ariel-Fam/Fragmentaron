@@ -341,9 +341,31 @@ export default function FragmentaronExperience() {
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
       gsap.fromTo(element, { y: 42, opacity: 0 }, { y: 0, opacity: 1, ease: "power2.out", duration: 1.05, scrollTrigger: { trigger: element, start: "top 84%" } });
     });
-    gsap.utils.toArray<HTMLElement>(".story-section[data-mode='fracture'], .story-section[data-mode='library'], .story-section[data-mode='return']").forEach((section) => {
-      const image = section.querySelector(".chapter-image");
-      if (image) gsap.to(image, { scale: 1.08, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "+=85%", pin: true, scrub: 1, anticipatePin: 1 } });
+    const fractureSection = document.querySelector<HTMLElement>(".story-section[data-mode='fracture']");
+    const fractureImage = fractureSection?.querySelector<HTMLElement>(".chapter-image");
+    if (fractureSection && fractureImage) {
+      gsap.to(fractureImage, {
+        scale: 1.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: fractureSection,
+          start: "top top",
+          end: "+=85%",
+          pin: fractureSection,
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
+        },
+      });
+    }
+    gsap.utils.toArray<HTMLElement>(".story-section[data-mode='library'], .story-section[data-mode='remembrance'], .story-section[data-mode='return']").forEach((section) => {
+      const image = section.querySelector<HTMLElement>(".chapter-image");
+      if (!image) return;
+      gsap.fromTo(image, { scale: 1.01 }, {
+        scale: 1.06,
+        ease: "none",
+        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: .8 },
+      });
     });
     const track = document.querySelector<HTMLElement>(".catalogue-track");
     if (track) gsap.to(track, { x: () => Math.min(0, innerWidth - track.scrollWidth - 80), ease: "none", scrollTrigger: { trigger: "#the-many", start: "center center", end: () => `+=${track.scrollWidth * .55}`, scrub: 1, pin: true, invalidateOnRefresh: true } });
